@@ -18,6 +18,8 @@ Built as a take-home assignment for the EyeROV R&D team using **FastAPI**, **SQL
 
 ## Architecture
 
+```
+
 +-----------------------------------+       +-----------------------------------+
 |  Browser Tab 1 (Operator UI)      |       |  Browser Tab 2 (Viewer / Op UI)   |
 |  HTML + Tailwind + Vanilla JS     |       |  HTML + Tailwind + Vanilla JS     |
@@ -40,6 +42,7 @@ Built as a take-home assignment for the EyeROV R&D team using **FastAPI**, **SQL
                         |  ./data/equipment.db          |
                         |  Tables: equipment, users     |
                         +-------------------------------+
+```
 
 **How live sync works:**
 1. A client sends a `POST`, `PATCH`, or `DELETE` request with a valid JWT token.
@@ -50,6 +53,8 @@ Built as a take-home assignment for the EyeROV R&D team using **FastAPI**, **SQL
 ---
 
 ## Project Structure
+
+```
 
 eyerov-equipment-tracker/
 ├── backend/
@@ -68,6 +73,8 @@ eyerov-equipment-tracker/
 ├── docker-compose.yml
 ├── requirements.txt
 └── README.md
+
+```
 
 ---
 
