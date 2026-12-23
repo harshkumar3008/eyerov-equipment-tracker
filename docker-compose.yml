@@ -1,0 +1,10 @@
+services:
+  equipment-tracker:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/equipment.db
+      - SECRET_KEY=eyerov-dev-secret-change-in-prod

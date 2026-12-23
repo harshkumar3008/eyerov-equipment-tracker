@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EyeROV Equipment Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <div class="max-w-5xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-cyan-400">EyeROV Equipment Tracker</h1>
+        <p class="text-sm text-slate-400">Real-time asset status synced across all operator tabs</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="ws-status" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+          Connecting...
+        </span>
+        <button id="auth-btn" class="text-sm px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700">
+          Operator Login
+        </button>
+      </div>
+    </header>
+
+    <!-- Add Equipment Form -->
+    <form id="add-form" class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-900 p-4 rounded-lg border border-slate-800 mb-6">
+      <input id="item-name" type="text" placeholder="Equipment name (e.g., ROV-02)" required
+        class="px-3 py-2 rounded bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:border-cyan-500" />
+      <input id="item-type" type="text" placeholder="Type (e.g., ROV, Sonar, Tether)" required
+        class="px-3 py-2 rounded bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:border-cyan-500" />
+      <select id="item-status"
+        class="px-3 py-2 rounded bg-slate-950 border border-slate-700 text-sm focus:outline-none focus:border-cyan-500">
+        <option value="Available">Available</option>
+        <option value="Deployed">Deployed</option>
+        <option value="Maintenance">Maintenance</option>
+        <option value="Faulty">Faulty</option>
+      </select>
+      <button type="submit"
+        class="px-4 py-2 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-sm transition">
+        + Add Equipment
+      </button>
+    </form>
+
+    <!-- Table -->
+    <div class="bg-slate-900 rounded-lg border border-slate-800 overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-800/70 text-slate-300 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3">ID</th>
+            <th class="px-4 py-3">Name</th>
+            <th class="px-4 py-3">Type</th>
+            <th class="px-4 py-3">Status (Live)</th>
+            <th class="px-4 py-3">Last Updated</th>
+            <th class="px-4 py-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="equipment-tbody" class="divide-y divide-slate-800"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4">
+    <form id="login-form" class="bg-slate-900 border border-slate-700 rounded-lg p-6 w-full max-w-sm space-y-4">
+      <h2 class="text-lg font-semibold text-cyan-400">Operator Sign In</h2>
+      <p class="text-xs text-slate-400">Default demo credentials: <code>operator</code> / <code>eyerov123</code></p>
+      <input id="login-user" type="text" placeholder="Username" value="operator" required
+        class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700 text-sm" />
+      <input id="login-pass" type="password" placeholder="Password" value="eyerov123" required
+        class="w-full px-3 py-2 rounded bg-slate-950 border border-slate-700 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancel-login" class="px-3 py-1.5 text-sm rounded bg-slate-800">Cancel</button>
+        <button type="submit" class="px-4 py-1.5 text-sm rounded bg-cyan-600 hover:bg-cyan-500 text-white">Sign In</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
